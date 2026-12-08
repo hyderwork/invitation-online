@@ -23,7 +23,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     locale: document.locale,
     direction: document.direction,
     document_version: document.version,
-    document: JSON.parse(JSON.stringify({ ...document, ownerId: user.id })) as Json,
+    document: JSON.parse(JSON.stringify({ ...document, ownerId: user.id })) as NonNullable<Json>,
   }).eq("id", id).eq("owner_id", user.id).select("id").maybeSingle();
 
   if (error) return NextResponse.json({ error: "Could not update this invitation." }, { status: 500 });
