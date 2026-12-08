@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Eye, EyeOff, Flower2, LoaderCircle, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,7 +35,8 @@ export default function SignupPage() {
       });
       if (authError) throw authError;
       if (data.session) {
-        window.location.assign("/dashboard");
+        router.replace("/dashboard");
+        router.refresh();
         return;
       }
       setMessage("Your account has been created. Check your inbox for the confirmation email, then return here to sign in.");
