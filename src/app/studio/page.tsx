@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, Check, ChevronRight, Download, Eye, FilePlus2,
   ImagePlus, Layers3, Minus, Plus, Redo2, Save, Sparkles, Type, Undo2,
   Upload, WandSparkles, X,
 } from "lucide-react";
 import { createStarterInvitation } from "@/lib/editor/default-document";
-import type { EditorElement, InvitationDocument, InvitationPage } from "@/lib/editor/schema";
+import { InvitationPageSchema, type EditorElement, type InvitationDocument, type InvitationPage } from "@/lib/editor/schema";
 
 type Panel = "details" | "layers" | "uploads";
 const PAPER_COLORS = ["#F2E5D2", "#FFF9F0", "#F3E4E2", "#E9E8D9", "#EADCCB", "#3E2935", "#263D35"];
@@ -32,6 +32,30 @@ export default function StudioPage() {
   const [undoStack, setUndoStack] = useState<InvitationDocument[]>([]);
   const [redoStack, setRedoStack] = useState<InvitationDocument[]>([]);
   const [showPreview, setShowPreview] = useState(false);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("template");
+    if (!slug) return;
+    let active = true;
+    fetch("/api/templates/" + encodeURIComponent(slug))
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Template could not be loaded.");
+        return response.json() as Promise<{ template: { id: string; name: string; design_config: { pages?: unknown[] } } }>;
+      })
+      .then(({ template }) => {
+        if (!active || !Array.isArray(template.design_config.pages)) return;
+        const pages = template.design_config.pages.map((item) => InvitationPageSchema.parse(item));
+        if (!pages.length) return;
+        const starter = createStarterInvitation();
+        setDocument({ ...starter, title: template.name, templateId: template.id, pages, updatedAt: new Date().toISOString() });
+        setPageId(pages[0].id);
+        setSelectedId(pages[0].elements[0]?.id ?? null);
+      })
+      .catch(() => {
+        if (active) setSaveMessage("Template could not be loaded · Starting with a blank design");
+      });
+    return () => { active = false; };
+  }, []);
 
   const page = document.pages.find((item) => item.id === pageId) ?? document.pages[0];
   const selected = page.elements.find((item) => item.id === selectedId) ?? null;

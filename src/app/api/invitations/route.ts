@@ -30,6 +30,7 @@ export async function POST(request: NextRequest) {
   const document = parsed.data;
   const { data, error } = await supabase.from("invitations").insert({
     owner_id: user.id,
+    template_id: /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(document.templateId) ? document.templateId : null,
     title: document.title,
     locale: document.locale,
     direction: document.direction,
