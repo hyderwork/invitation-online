@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     direction: document.direction,
     status: "draft",
     document_version: document.version,
-    document: JSON.parse(JSON.stringify({ ...document, ownerId: user.id })) as Json,
+    document: JSON.parse(JSON.stringify({ ...document, ownerId: user.id })) as NonNullable<Json>,
   }).select("id").single();
 
   if (error) return NextResponse.json({ error: "Could not save this invitation." }, { status: 500 });
