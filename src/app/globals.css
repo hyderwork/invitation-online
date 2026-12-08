@@ -3,3 +3,73 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--foreground);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}::selection{background:#e8d5c3;color:#30241b}
 .site-shell{overflow:hidden}.container{width:min(1160px,calc(100% - 48px));margin-inline:auto}.eyebrow{color:var(--accent-dark);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.display-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:72px;align-items:center}.hero-art{min-height:590px;position:relative;display:grid;place-items:center}.invite-card{position:relative;z-index:2;width:min(370px,78%);min-height:500px;padding:42px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#f5e9dc,#fffaf3 55%,#ead9c8);border:1px solid rgba(130,91,61,.28);box-shadow:0 35px 90px rgba(67,47,31,.17);outline:1px solid rgba(130,91,61,.18);outline-offset:9px}.invite-card:before,.invite-card:after{content:"";position:absolute;inset:15px;border:1px solid rgba(157,112,75,.25);pointer-events:none}.invite-card:after{inset:22px;border-color:rgba(157,112,75,.13)}.flower-orbit{position:absolute;width:500px;height:500px;border:1px solid rgba(168,121,84,.2);border-radius:50%}.flower-orbit:before,.flower-orbit:after{content:"";position:absolute;border:1px solid rgba(168,121,84,.15);border-radius:50%;inset:28px}.flower-orbit:after{inset:58px}.soft-blob{position:absolute;width:430px;height:430px;border-radius:48% 52% 61% 39%/44% 42% 58% 56%;background:radial-gradient(circle at 35% 30%,#f1dfcf,#e6d0bc 58%,#d7bba1);opacity:.62}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card{border:1px solid var(--line);background:rgba(255,253,250,.72);padding:28px;min-height:205px}.feature-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--accent-dark)}
 @media(max-width:800px){.container{width:min(calc(100% - 36px),560px)}.hero-grid{grid-template-columns:1fr;gap:16px}.hero-copy{padding-top:52px;text-align:center}.hero-copy .hero-actions{justify-content:center}.hero-art{min-height:490px}.invite-card{min-height:410px;width:min(310px,76%)}.flower-orbit{width:390px;height:390px}.soft-blob{width:340px;height:340px}.feature-grid{grid-template-columns:1fr}}
+
+
+/* Premium wedding invitation gallery */
+.template-card{min-width:0}
+.template-preview-wrap{position:relative;overflow:hidden;box-shadow:0 18px 42px rgba(55,39,27,.10);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.template-card:hover .template-preview-wrap{transform:translateY(-6px);box-shadow:0 28px 58px rgba(55,39,27,.17)}
+.wedding-preview{position:relative;isolation:isolate;display:flex;min-height:520px;aspect-ratio:4/5;overflow:hidden;flex-direction:column;align-items:center;color:#493326;background:#efd5b8}
+.preview-frame{position:absolute;inset:13px;border:1px solid rgba(126,86,52,.42);pointer-events:none;z-index:8}
+.preview-frame:after{content:"";position:absolute;inset:5px;border:1px solid rgba(126,86,52,.2)}
+.preview-lights{position:absolute;top:8%;left:0;width:100%;text-align:center;color:#795a3c;font-size:17px;letter-spacing:8px;opacity:.8}
+.preview-floral-top{position:absolute;top:0;left:-4%;width:108%;height:17%;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;background:radial-gradient(ellipse at 10% 0%,#6e7751 0 8%,transparent 28%),radial-gradient(ellipse at 35% 0%,#b17c62 0 9%,transparent 27%),radial-gradient(ellipse at 62% 0%,#6f7955 0 10%,transparent 28%),radial-gradient(ellipse at 88% 0%,#a96e5c 0 9%,transparent 28%);color:#8e5f49;text-shadow:0 1px #f6e4d2;font-size:30px;letter-spacing:-4px;z-index:3}
+.preview-pill{position:absolute;top:18px;right:20px;z-index:9;border:1px solid rgba(122,82,50,.25);background:rgba(255,250,241,.8);padding:6px 10px;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+.preview-copy{position:relative;z-index:4;display:flex;width:100%;align-items:center;flex-direction:column;padding:16% 9% 0;text-align:center}
+.preview-kicker,.preview-small,.preview-date,.preview-place{font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+.preview-script{margin:7px 0 9px;font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,29px);line-height:1.1}
+.preview-small{max-width:85%;font-size:7px;line-height:1.7}
+.preview-copy h3{margin:9px 0 0;font-family:Georgia,serif;font-size:clamp(22px,3.3vw,34px);font-weight:400;font-style:italic;line-height:1.1}
+.preview-rule{margin:7px 0;color:#9d704d;font-size:17px}
+.preview-date{font-size:8px;font-weight:600}
+.preview-place{margin-top:5px;font-size:7px;opacity:.8}
+.preview-architecture{position:absolute;inset:0;z-index:2;pointer-events:none}
+.preview-column{position:absolute;bottom:8%;height:38%;width:8%;border:2px solid rgba(153,111,65,.62);background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 3px,rgba(153,111,65,.15) 4px 6px);box-shadow:inset 0 0 0 4px rgba(255,255,255,.15)}
+.preview-column:before,.preview-column:after{content:"";position:absolute;left:-24%;width:148%;height:9%;background:linear-gradient(90deg,#9e7749,#f0d6a7,#a17b4d);border:1px solid rgba(126,86,52,.45)}
+.preview-column:before{top:-7%}.preview-column:after{bottom:-4%}
+.preview-column.left{left:7%}.preview-column.right{right:7%}
+.preview-arch{position:absolute;left:19%;right:19%;bottom:22%;height:25%;border:8px solid rgba(157,116,68,.55);border-bottom:0;border-radius:50% 50% 0 0;filter:drop-shadow(0 3px 2px rgba(87,57,30,.15))}
+.preview-flower-arch{position:absolute;left:18%;right:18%;bottom:42%;text-align:center;color:#8a7453;text-shadow:2px 2px #ead0ad,-2px 1px #fff0db;font-size:clamp(19px,3vw,31px);letter-spacing:-5px}
+.preview-stage{position:absolute;left:12%;right:12%;bottom:7%;height:8%;border-radius:50%;background:linear-gradient(#fff2d8,#c9a878 48%,#fff0d1 53%,#b28b5d);box-shadow:0 9px 16px rgba(74,48,27,.17)}
+.preview-bottom-florals{position:absolute;z-index:4;bottom:0;width:100%;text-align:center;color:#856d4c;font-size:24px;letter-spacing:-4px;text-shadow:1px 1px #f6e4d2}
+.couple-art{position:absolute;z-index:5;bottom:14%;left:50%;width:37%;height:27%;transform:translateX(-50%)}
+.couple-person{position:absolute;bottom:8%;width:39%;height:78%;border-radius:45% 45% 8% 8%;background:#24342c}
+.couple-person:before{content:"";position:absolute;top:-25%;left:25%;width:50%;height:28%;border-radius:48% 48% 42% 42%;background:#d59d78;box-shadow:0 -7px 0 2px #211b18}
+.couple-person:after{content:"";position:absolute;bottom:-15%;left:27%;width:18%;height:24%;background:#f1e6d9;box-shadow:15px 0 #f1e6d9}
+.couple-person.groom{left:14%;background:linear-gradient(90deg,#14241f,#2d4035,#172820)}
+.couple-person.bride{right:10%;width:43%;height:83%;border-radius:45% 45% 12% 12%;background:linear-gradient(90deg,#b69a53,#e3c979,#a98a43);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.couple-person.bride:before{z-index:2;box-shadow:0 -8px 0 3px #211b18}
+.couple-person i{position:absolute;top:-22%;left:36%;width:28%;height:23%;border-radius:50%;background:#d59d78;z-index:2}
+.couple-person b{display:none}
+.couple-ground{position:absolute;bottom:0;left:5%;width:90%;height:5%;border-radius:50%;background:rgba(80,57,35,.2)}
+.template-hover{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:rgba(38,27,20,.0);opacity:0;transition:.3s}
+.template-hover span{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,243,.92);padding:12px 16px;color:#62452f;font-size:11px}
+.template-card:hover .template-hover{background:rgba(38,27,20,.13);opacity:1}
+/* Distinct art directions */
+.wedding-preview.maharani{background:radial-gradient(ellipse at 50% 65%,#f6e7c9,#e8cfaa 60%,#c9a878);color:#513b27}
+.maharani .preview-frame{inset:18px;border:3px double #a9824c}
+.maharani .preview-arch{border-color:#b18b53;box-shadow:0 0 0 5px rgba(255,245,220,.45)}
+.maharani .preview-column{border-color:#b28a4d;background:repeating-linear-gradient(90deg,#d9bd88 0 3px,#fff0ce 4px 6px)}
+.maharani .preview-floral-top,.maharani .preview-flower-arch{color:#9c654e}
+.wedding-preview.mehfil{background:radial-gradient(ellipse at 50% 40%,#713d37,#3d2228 78%);color:#f5dfb8}
+.mehfil .preview-frame{border:1px solid #d7ae6a;outline:1px solid rgba(215,174,106,.45);outline-offset:-7px}
+.mehfil .preview-pill{background:#4a282b;color:#f3dba9;border-color:#a77c49}
+.mehfil .preview-arch{border-color:#d5a85e}.mehfil .preview-column{border-color:#d5a85e;background:repeating-linear-gradient(90deg,#744b39 0 3px,#c99a58 4px 6px)}
+.mehfil .preview-flower-arch,.mehfil .preview-bottom-florals{color:#e4bd75}
+.mehfil .preview-stage{background:linear-gradient(#e8c98d,#9b6b40 50%,#f0d9a6 55%,#704332)}
+.wedding-preview.garden{background:radial-gradient(ellipse at 50% 60%,#fff8ed,#f1dfd1 70%,#d8b5a4);color:#57453b}
+.garden .preview-floral-top{background:radial-gradient(ellipse at 15% 0%,#7a8664 0 12%,transparent 30%),radial-gradient(ellipse at 45% 0%,#c28c83 0 12%,transparent 30%),radial-gradient(ellipse at 80% 0%,#8b9873 0 12%,transparent 30%)}
+.garden .preview-arch{border-color:#a9a47d}.garden .preview-column{border-color:#a9a47d;background:repeating-linear-gradient(90deg,#d5c7ad 0 3px,#f7eee0 4px 6px)}
+.wedding-preview.illustrated{background:linear-gradient(160deg,#e9cdb0,#f6e7d3 55%,#d4b18c);color:#4b3026}
+.illustrated .preview-copy{padding-top:13%}.illustrated .preview-arch{height:31%;border-color:#8c694b}.illustrated .couple-art{width:43%;height:34%;bottom:11%}
+.wedding-preview.amalfi{background:linear-gradient(180deg,#d9e0d2 0%,#f7e8cb 48%,#c99b72 100%);color:#4c5140}
+.amalfi .preview-arch{border-color:#a88b67}.amalfi .preview-column{background:repeating-linear-gradient(90deg,#d8c6a8 0 3px,#fff4df 4px 6px);border-color:#b59b75}
+.wedding-preview.heirloom{background:radial-gradient(ellipse at 50% 45%,#f7ecd8,#dfc8a8 78%);color:#342b25}
+.heirloom .preview-frame{inset:19px;border:4px double #8d6b43}.heirloom .preview-arch{border-color:#9a7549}.heirloom .preview-pill{background:#f7ecd8}
+.wedding-preview.sangeet{background:radial-gradient(ellipse at 50% 50%,#6d3945,#291d36);color:#f5dcae}
+.sangeet .preview-frame{border:1px solid #e1bb72}.sangeet .preview-arch{border-color:#d8ae66}.sangeet .preview-column{border-color:#d8ae66;background:repeating-linear-gradient(90deg,#513047 0 3px,#c69a58 4px 6px)}
+.sangeet .preview-flower-arch,.sangeet .preview-bottom-florals{color:#f0cb83}
+.wedding-preview.olive{background:linear-gradient(160deg,#e9e4d2,#f8f2e4 55%,#c8c6a7);color:#4b5140}
+.olive .preview-frame{border:1px solid #8d9471}.olive .preview-arch{border-color:#9ba17a}.olive .preview-column{border-color:#9ba17a;background:repeating-linear-gradient(90deg,#c7c7a9 0 3px,#f5f0df 4px 6px)}
+@media(max-width:800px){.wedding-preview{min-height:470px}.preview-copy{padding-top:18%}}
+@media(max-width:480px){.wedding-preview{min-height:440px}.preview-script{font-size:23px}.preview-copy h3{font-size:26px}.preview-column{height:34%}.preview-arch{bottom:22%}}
