@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft, Check, ChevronRight, Download, Eye, FilePlus2,
   ImagePlus, Layers3, Minus, Plus, Redo2, Save, Sparkles, Type, Undo2,
-  Upload, WandSparkles, X,
+  Upload, X,
 } from "lucide-react";
 import { createStarterInvitation } from "@/lib/editor/default-document";
 import { InvitationPageSchema, type EditorElement, type InvitationDocument, type InvitationPage } from "@/lib/editor/schema";
