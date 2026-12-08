@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     description: input.description,
     thumbnail_url: input.thumbnailUrl,
     preview_images: input.thumbnailUrl ? [input.thumbnailUrl] : [],
-    design_config: JSON.parse(JSON.stringify(input.designConfig)) as Json,
+    design_config: JSON.parse(JSON.stringify(input.designConfig)) as NonNullable<Json>,
     is_premium: input.isPremium,
     is_published: input.publish,
     sort_order: 0,
