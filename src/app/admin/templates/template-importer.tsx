@@ -38,6 +38,17 @@ function sanitizeSvg(source:string){
  root.querySelectorAll("text").forEach(n=>n.remove());
  return {svg:new XMLSerializer().serializeToString(doc),width:Math.min(10000,Math.max(1,width)),height:Math.min(10000,Math.max(1,height)),textLayers};
 }
+async function svgToPng(source:string,width:number,height:number,filename:string){
+ const scale=Math.min(1,3000/Math.max(width,height)),canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+ const context=canvas.getContext("2d");if(!context)throw new Error("Your browser could not prepare the SVG preview.");
+ const objectUrl=URL.createObjectURL(new Blob([source],{type:"image/svg+xml"}));
+ try{
+  const image=new Image();image.src=objectUrl;await image.decode();context.drawImage(image,0,0,canvas.width,canvas.height);
+  const blob=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(new Error("SVG preview conversion failed.")),"image/png"));
+  return new File([blob],filename.replace(/\.svg$/i,".png"),{type:"image/png"});
+ }finally{URL.revokeObjectURL(objectUrl);}
+}
 function overlayText(id:string,label:string,content:string,y:number,size:number){
  return {id,name:label,type:"text" as const,content,fontFamily:"Cormorant Garamond",fontSize:size,fontWeight:500,color:"#4b3828",textAlign:"center" as const,lineHeight:1.2,letterSpacing:0,frame:{x:100,y,width:880,height:size*2,rotation:0},locked:false,visible:true,opacity:1};
 }
@@ -61,7 +72,7 @@ export function TemplateImporter({initialTemplates}:{initialTemplates:TemplateRo
   return {url:supabase.storage.from("everly-template-assets").getPublicUrl(path).data.publicUrl,filename:asset.name,role};
  }
  async function importSvg(input:File,supabase:ReturnType<typeof createClient>,s:string){
-  const clean=sanitizeSvg(await input.text()),asset=await upload(supabase,new File([clean.svg],input.name,{type:"image/svg+xml"}),s,"artwork");
+  const clean=sanitizeSvg(await input.text()),png=await svgToPng(clean.svg,clean.width,clean.height,input.name),asset=await upload(supabase,png,s,"artwork");
   const page=InvitationPageSchema.parse({id:"cover",title:"Invitation",width:clean.width,height:clean.height,background:{color:"#fff9f0"},elements:[
    {id:"svg-artwork",name:"Vector artwork",type:"image",src:asset.url,alt:"Imported vector artwork",fit:"contain",crop:{x:.5,y:.5,zoom:1},adjustments:{brightness:1,contrast:1,saturation:1},frame:{x:0,y:0,width:clean.width,height:clean.height,rotation:0},locked:true,visible:true,opacity:1},
    ...clean.textLayers
@@ -85,7 +96,7 @@ export function TemplateImporter({initialTemplates}:{initialTemplates:TemplateRo
    const blob=await entry.async("blob");total+=blob.size;
    if(blob.size>maxFile||total>60*1024*1024)throw new Error("Uncompressed package assets exceed the allowed size.");
    let asset=new File([blob],safeName(path),{type:mime(path)});
-   if(/\.svg$/i.test(path)){const clean=sanitizeSvg(await asset.text());asset=new File([clean.svg],safeName(path),{type:"image/svg+xml"});}
+   if(/\.svg$/i.test(path)){const clean=sanitizeSvg(await asset.text());asset=await svgToPng(clean.svg,clean.width,clean.height,path);}
    const saved=await upload(supabase,asset,s,"supporting");assets.push(saved);urls.set(path,saved.url);urls.set(path.replace(/^assets\//,""),saved.url);
   }
   const pages=await Promise.all(manifest.pages.map(async value=>{
@@ -107,9 +118,8 @@ export function TemplateImporter({initialTemplates}:{initialTemplates:TemplateRo
  }
  async function importRaster(input:File,supabase:ReturnType<typeof createClient>,s:string,previewFile?:File|null){
   const image=previewFile||input;if(!/^image\/(png|jpeg|webp|avif)$/i.test(image.type||mime(image.name)))throw new Error("Preview must be PNG, JPG, WebP or AVIF.");
-  const saved=await upload(supabase,image,s,"artwork"),assets=[saved];
-  if(previewFile&&previewFile!==input)assets.push(await upload(supabase,input,s,"source"));
-  return {format:previewFile&&previewFile!==input?"source-with-preview" as const:"raster" as const,pages:[artworkPage(saved.url)],assets,thumbnailUrl:saved.url};
+  const saved=await upload(supabase,image,s,"artwork");
+  return {format:previewFile&&previewFile!==input?"source-with-preview" as const:"raster" as const,pages:[artworkPage(saved.url)],assets:[saved],thumbnailUrl:saved.url};
  }
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();setError("");setMessage("");
