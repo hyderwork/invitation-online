@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft, Check, ChevronDown, ChevronRight, Copy, Download, Eye, FilePlus2,
+  ArrowLeft, Check, ChevronRight, Download, Eye, FilePlus2,
   ImagePlus, Layers3, Minus, Plus, Redo2, Save, Sparkles, Type, Undo2,
   Upload, WandSparkles, X,
 } from "lucide-react";
