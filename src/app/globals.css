@@ -102,3 +102,10 @@
 .template-card:hover .template-hover{background:rgba(38,27,20,.12);opacity:1}
 @media(max-width:800px){.invitation-type{top:10%}.invitation-script{font-size:clamp(24px,5vw,32px)}.invitation-type h3{font-size:clamp(25px,5vw,34px)}}
 @media(max-width:480px){.invitation-border{inset:10px}.invitation-type{top:9%}.invitation-kicker{font-size:7px}.invitation-intro{font-size:6px}.invitation-date,.invitation-place{font-size:7px}}
+
+
+/* Invitation studio controls */
+.studio-input{display:block;width:100%;border:1px solid #e8e0d8;border-radius:8px;background:#fffdfa;padding:10px 11px;color:#40372f;font:inherit;font-size:12px;line-height:1.45;outline:none;transition:border-color .2s,box-shadow .2s}
+.studio-input:focus{border-color:#a87954;box-shadow:0 0 0 3px rgba(168,121,84,.12)}
+.studio-input::placeholder{color:#b3a79b}
+.studio-input:disabled{cursor:not-allowed;opacity:.6}
