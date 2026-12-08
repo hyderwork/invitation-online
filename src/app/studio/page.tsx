@@ -27,6 +27,8 @@ export default function StudioPage() {
   const [panel, setPanel] = useState<Panel>("details");
   const [zoom, setZoom] = useState(55);
   const [saved, setSaved] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("Unsaved changes");
+  const [draftId, setDraftId] = useState<string | null>(null);
   const [undoStack, setUndoStack] = useState<InvitationDocument[]>([]);
   const [redoStack, setRedoStack] = useState<InvitationDocument[]>([]);
   const [showPreview, setShowPreview] = useState(false);
@@ -40,6 +42,7 @@ export default function StudioPage() {
     setRedoStack([]);
     setDocument(next);
     setSaved(false);
+    setSaveMessage("Unsaved changes");
   }
 
   function updatePage(nextPage: InvitationPage) {
@@ -96,12 +99,37 @@ export default function StudioPage() {
     setSelectedId(null);
   }
 
-  function saveLocal() {
+  async function saveLocal() {
     try {
       localStorage.setItem("everly:studio:draft", JSON.stringify(document));
+      const response = await fetch(
+        draftId ? `/api/invitations/${draftId}` : "/api/invitations",
+        {
+          method: draftId ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ document }),
+        },
+      );
+
+      if (response.ok) {
+        const result = await response.json() as { id: string };
+        setDraftId(result.id);
+        setSaved(true);
+        setSaveMessage("Saved to your Everly account");
+        return;
+      }
+
+      if (response.status === 401) {
+        setSaved(true);
+        setSaveMessage("Saved on this device · Sign in to sync");
+        return;
+      }
+
       setSaved(true);
+      setSaveMessage("Saved locally · Cloud sync needs attention");
     } catch {
-      setSaved(false);
+      setSaved(true);
+      setSaveMessage("Saved locally on this device");
     }
   }
 
@@ -148,7 +176,7 @@ export default function StudioPage() {
           <button onClick={undo} disabled={!undoStack.length} className="grid size-9 place-items-center rounded-lg text-[#76685d] hover:bg-[#f3eee8] disabled:opacity-30" title="Undo"><Undo2 size={17}/></button>
           <button onClick={redo} disabled={!redoStack.length} className="grid size-9 place-items-center rounded-lg text-[#76685d] hover:bg-[#f3eee8] disabled:opacity-30" title="Redo"><Redo2 size={17}/></button>
           <span className="mx-2 hidden h-7 w-px bg-[#e9e1d8] sm:block"/>
-          <span className="hidden items-center gap-1.5 text-[11px] text-[#8a8077] sm:flex">{saved ? <><Check size={13} className="text-emerald-700"/> Saved on this device</> : "Unsaved changes"}</span>
+          <span className="hidden items-center gap-1.5 text-[11px] text-[#8a8077] sm:flex">{saved ? <><Check size={13} className="text-emerald-700"/> {saveMessage}</> : saveMessage}</span>
           <button onClick={() => setShowPreview(true)} className="ml-1 inline-flex h-9 items-center gap-2 rounded-full border border-[#e7ddd2] px-3 text-xs font-medium hover:bg-[#f8f4ef]"><Eye size={14}/> <span className="hidden sm:inline">Preview</span></button>
           <button onClick={saveLocal} className="inline-flex h-9 items-center gap-2 rounded-full bg-[#80583c] px-4 text-xs font-semibold text-white shadow-sm hover:bg-[#68452f]"><Save size={14}/> Save draft</button>
         </div>
